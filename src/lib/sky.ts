@@ -46,7 +46,7 @@ function seeded(seed: number) {
 }
 
 function makeStars(count: number): Star[] {
-  const random = seeded(20261);
+  const random = seeded(20271);
   return Array.from({ length: count }, (_, i) => {
     const sparkle = i % 16 === 0;
     const depth = sparkle ? 0.6 + random() * 0.4 : [0.25, 0.25, 0.5, 1][Math.floor(random() * 4)];
