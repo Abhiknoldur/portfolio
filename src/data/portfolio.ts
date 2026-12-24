@@ -150,9 +150,22 @@ export interface Project {
   after: Diagram;
   link: { label: string; href: string };
   demo?: { label: string; href: string };
+  screenshot?: { light: string; dark: string };
 }
 
 export const projects: Project[] = [
+  {
+    name: 'DevOps Arcade',
+    problem: 'DevOps and cloud concepts are easier to learn by doing, but most lab environments require expensive cloud resources or complex setup.',
+    approach: 'Built an interactive browser-based arcade with 6 mini games that teach CI/CD, Kubernetes, Terraform, Azure, Docker, and load balancing through gameplay.',
+    result: '6 games, 28 DevOps concepts covered, built with vanilla JavaScript and HTML5 Canvas, hosted on GitHub Pages with zero cloud costs.',
+    stack: ['JavaScript', 'Canvas', 'HTML5', 'CSS3', 'GitHub Pages'],
+    before: { label: 'Traditional', steps: ['Learner', 'Cloud provider', 'Lab costs', ['Setup time', 'Trial credits']], caption: 'Learning requires cloud accounts and time.' },
+    after: { label: 'DevOps Arcade', steps: ['Browser', 'GitHub Pages', ['CI/CD game', 'K8s game', 'Terraform game']], caption: 'Play and learn instantly, no setup.' },
+    link: { label: 'View repo', href: 'https://github.com/Abhiknoldur/devopsArcade' },
+    demo: { label: 'Play now', href: 'https://abhiknoldur.github.io/devopsArcade/' },
+    screenshot: { light: 'arcade-light.png', dark: 'arcade-dark.png' },
+  },
   {
     name: 'AgentQuest',
     problem: 'AI agent concepts stay abstract until you build something, and most tools need an account or an API key.',
