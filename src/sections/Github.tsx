@@ -82,7 +82,7 @@ export function Github() {
           </ul>
         </Card>
       </div>
-      <p className="mt-4 flex items-center gap-2.5 text-base text-dim">
+      <p data-sky className="mt-4 flex items-center gap-2.5 text-base text-dim">
         {live && <span className="beat" aria-hidden="true" />}
         {live ? 'Live from GitHub' : `Saved copy from ${takenOn}`}
       </p>

@@ -1,12 +1,14 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { ClusterStill } from '../components/ClusterStill';
 import { Icon } from '../components/Icon';
 import { Magnetic } from '../components/Magnetic';
+import type { SceneColors } from '../components/PlanetScene';
+import { PlanetStill } from '../components/PlanetStill';
 import { profile } from '../data/portfolio';
 import { useSeen } from '../hooks/useSeen';
 import { useSettings } from '../hooks/useSettings';
 
-const ClusterScene = lazy(() => import('../components/ClusterScene'));
+const PlanetScene = lazy(() => import('../components/PlanetScene'));
+const colorNames = ['a', 'b', 'c', 'planet-1', 'planet-2', 'planet-3', 'trail', 'flame', 'hull', 'hull-dark', 'star-3'] as const;
 
 function useTyped(text: string, instant: boolean) {
   const [length, setLength] = useState(0);
@@ -36,43 +38,48 @@ function useSceneReady(calm: boolean) {
 }
 
 export function Hero() {
-  const { mode, theme } = useSettings();
+  const { mode, theme, scheme } = useSettings();
   const calm = mode === 'calm';
   const typed = useTyped(profile.tagline, calm);
   const scene = useSceneReady(calm);
   const [ref, visible] = useSeen<HTMLDivElement>(true, '0px');
-  const [colors, setColors] = useState<[string, string, string]>(['#5eead4', '#a78bfa', '#60a5fa']);
+  const [colors, setColors] = useState<SceneColors | null>(null);
+  const [live, setLive] = useState(false);
   useEffect(() => {
     const style = getComputedStyle(document.documentElement);
-    setColors([style.getPropertyValue('--a').trim(), style.getPropertyValue('--b').trim(), style.getPropertyValue('--c').trim()]);
-  }, [theme]);
+    setColors(Object.fromEntries(colorNames.map((name) => [name, style.getPropertyValue(`--${name}`).trim()])) as SceneColors);
+  }, [theme, scheme]);
+  useEffect(() => {
+    if (!scene) setLive(false);
+  }, [scene]);
 
   return (
     <div id="top" ref={ref} className="relative overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-y-0 right-0 w-full opacity-20 mask-[linear-gradient(transparent,#000_20%,#000_75%,transparent)] lg:w-3/5 lg:opacity-90 lg:mask-[linear-gradient(90deg,transparent_6%,#000_45%)]">
-        {scene ? (
-          <Suspense fallback={null}>
-            <ClusterScene colors={colors} active={visible} />
-          </Suspense>
-        ) : (
-          <div className={`size-full ${calm ? '' : 'lg:hidden'}`}>
-            <ClusterStill />
+      <div aria-hidden="true" className="hero-art">
+        <div className={`absolute inset-0 transition-opacity duration-500 ${live ? 'opacity-0' : ''}`}>
+          <PlanetStill />
+        </div>
+        {scene && colors && (
+          <div className={`absolute inset-0 transition-opacity duration-500 ${live ? '' : 'opacity-0'}`}>
+            <Suspense fallback={null}>
+              <PlanetScene colors={colors} active={visible} onReady={() => setLive(true)} />
+            </Suspense>
           </div>
         )}
       </div>
-      <div className="shell relative flex min-h-svh flex-col justify-center pt-28 pb-16">
+      <div className="shell relative flex min-h-svh flex-col justify-center pt-48 pb-14 lg:pt-28 lg:pb-16">
         {profile.status && (
-          <p className="chip mb-6 inline-flex items-center gap-2.5 self-start !px-3 !py-1.5">
+          <p className="chip mb-6 inline-flex items-center gap-2.5 self-start !bg-bg2/75 !px-3 !py-1.5">
             <span className="beat" aria-hidden="true" />
             {profile.status}
           </p>
         )}
-        <h1 className="text-5xl font-bold tracking-tight sm:text-7xl lg:text-8xl">
+        <h1 data-sky className="text-5xl font-bold tracking-tight sm:text-7xl lg:text-8xl">
           Abhishek <br />
           <span className="bg-linear-to-r from-a via-c to-b bg-clip-text text-transparent">Baranwal</span>
         </h1>
-        <p className="mt-6 font-mono text-lg text-a">{profile.role}</p>
-        <p className="relative mt-4 max-w-lg text-xl sm:text-2xl">
+        <p data-sky className="mt-6 font-mono text-lg text-a">{profile.role}</p>
+        <p data-sky className="relative mt-4 max-w-lg text-xl sm:text-2xl">
           <span className="sr-only">{profile.tagline}</span>
           <span aria-hidden="true">
             {profile.tagline.slice(0, typed)}
@@ -80,7 +87,7 @@ export function Hero() {
             <span className="invisible">{profile.tagline.slice(typed)}</span>
           </span>
         </p>
-        <p className="mt-4 max-w-md text-dim">{profile.title}, with 8+ years of hands-on experience.</p>
+        <p data-sky className="mt-4 max-w-md text-dim">{profile.title}, with 8+ years of hands-on experience.</p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Magnetic>
             <a className="btn btn-main" href="#impact">

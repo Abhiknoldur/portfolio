@@ -29,7 +29,7 @@ const stop = new Set(
 );
 const same: Record<string, string> = {
   k8s: 'kubernetes', cert: 'certification', certs: 'certification', certificate: 'certification', certificates: 'certification', certified: 'certification',
-  shipped: 'deploy', ship: 'deploy', deployment: 'deploy', blog: 'writing', article: 'writing', articles: 'writing', posts: 'writing', game: 'agentquest',
+  shipped: 'deploy', ship: 'deploy', deployment: 'deploy', blog: 'writing', article: 'writing', articles: 'writing', posts: 'writing', games: 'game',
   llm: 'agentic', agent: 'agentic', agents: 'agentic', ai: 'agentic', people: 'team', manage: 'lead', managed: 'lead', oncall: 'on-call', incidents: 'incident',
   college: 'university', studied: 'university', study: 'university', migrate: 'move', migrated: 'move', migration: 'move', paytm: 'paytm', logs: 'elk',
 };

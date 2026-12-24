@@ -32,8 +32,8 @@ export function Contact() {
           </div>
         </form>
         <div>
-          <p className="text-xl">Email me directly, or find me here.</p>
-          <p className="mt-3">
+          <p data-sky className="text-xl">Email me directly, or find me here.</p>
+          <p data-sky className="mt-3">
             <a className="link inline-flex min-h-11 items-center break-all" href={`mailto:${profile.email}`}>
               {profile.email}
             </a>

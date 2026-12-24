@@ -29,10 +29,82 @@ export const links: { label: string; href: string; icon: IconName }[] = [
   { label: 'Blog', href: 'https://abhishekbaranwal10.wordpress.com/', icon: 'blog' },
 ];
 
-/** Background sound. Empty = the built-in ambient track. Or put an MP3 you have the rights to in /public and name it here. */
-export const music = { file: '' };
+/**
+ * Entrance music, played by Spotify's own small player when a visitor chooses it.
+ * `spotify` is the last part of the track's link: open.spotify.com/track/...
+ * `seconds` is the longest it plays. Visitors who aren't signed in to Spotify hear its preview of about 30 seconds.
+ */
+export const music = { title: 'Star Wars main title', spotify: '1IGt9aNPtsx6Ko09Ws59D3', seconds: 30 };
 
 export const principles = ['Automate everything', 'Observe everything', 'Secure by default', 'Document the why'];
+
+export interface Certification {
+  name: string;
+  issuer: string;
+  issued: string;
+  /** Set when the certification has passed its end date. */
+  expired?: string;
+  /** File in /public/certs. Without one, the issuer's name is shown. */
+  image?: string;
+  shape?: 'badge' | 'logo' | 'wide';
+  id?: string;
+  href?: string;
+}
+
+const amcat = (name: string, slug: string, id: number): Certification => ({
+  name,
+  issuer: 'Aspiring Minds (AMCAT)',
+  issued: 'Feb 2017',
+  image: 'amcat.jpg',
+  shape: 'wide',
+  id: `4221633-${id}`,
+  href: `https://www.myamcat.com/certificate/4221633/${slug}/${id}`,
+});
+
+/** Newest first. The count and the chart in the dashboard follow this list. */
+export const certifications: Certification[] = [
+  {
+    name: 'Microsoft Certified: Azure AI Fundamentals',
+    issuer: 'Microsoft',
+    issued: 'Aug 2025',
+    image: 'microsoft-fundamentals.svg',
+    shape: 'badge',
+    id: 'A6510E0438D053B3',
+    href: 'https://learn.microsoft.com/en-us/users/abhishekbaranwal-3187/credentials/a6510e0438d053b3',
+  },
+  {
+    name: 'HashiCorp Certified: Terraform Associate (002)',
+    issuer: 'HashiCorp',
+    issued: 'Jul 2022',
+    expired: 'Jul 2024',
+    image: 'terraform-associate.png',
+    shape: 'badge',
+    href: 'https://www.credly.com/badges/d3ba4a55-5867-4ed7-b0f5-2248100dfff5',
+  },
+  {
+    name: 'AWS Certified Cloud Practitioner',
+    issuer: 'Amazon Web Services',
+    issued: 'Oct 2019',
+    expired: 'Oct 2022',
+    image: 'aws-cloud-practitioner.png',
+    shape: 'badge',
+    href: 'https://www.credly.com/badges/d67be2e7-35c6-4648-9e5a-3dfb224019ac',
+  },
+  { name: 'Docker Essentials', issuer: 'Udemy', issued: 'Jun 2019', image: 'udemy.jpg', shape: 'logo', href: 'https://www.udemy.com/user/abhishek-baranwal-6/' },
+  { name: 'Reactive Architecture: Domain Driven Design', issuer: 'Lightbend', issued: 'Sep 2018', image: 'lightbend.jpg', shape: 'logo', id: 'LB0103ENv1' },
+  { name: 'Reactive Architecture: Introduction to Reactive Systems', issuer: 'Lightbend', issued: 'Sep 2018', image: 'lightbend.jpg', shape: 'logo', id: 'LB0101ENv1' },
+  { name: 'Oracle Databases 12c: SQL Fundamentals', issuer: 'NIIT', issued: 'Jun 2017', id: '15MMZZZZZ6383' },
+  { name: 'Programming in Java 8', issuer: 'NIIT', issued: 'Jun 2017', id: '15MMZZZZZ6328' },
+  amcat('Software Development Trainee', 'software-development-trainee', 166),
+  amcat('Software Engineer - IT Services', 'software-engineer---it-services', 259),
+  amcat('Data Processing Specialist', 'data-processing-specialist', 211),
+  amcat('Business Analyst', 'business-analyst', 94),
+  amcat('English Comprehension', 'in-english-comprehension', 283),
+];
+
+const yearOf = (cert: Certification) => Number(cert.issued.slice(-4));
+const firstYear = Math.min(...certifications.map(yearOf));
+const certYears = Array.from({ length: Math.max(...certifications.map(yearOf)) - firstYear + 1 }, (_, i) => firstYear + i);
 
 export interface Kpi {
   value: number;
@@ -104,17 +176,11 @@ export const kpis: Kpi[] = [
     ],
   },
   {
-    value: 12,
+    value: certifications.length,
     label: 'Certifications earned',
-    detail: 'Running total, 2017 to 2022',
+    detail: `Running total, ${certYears[0]} to ${certYears[certYears.length - 1]}`,
     chart: 'area',
-    points: [
-      { label: '2017', value: 7 },
-      { label: '2018', value: 9 },
-      { label: '2019', value: 11 },
-      { label: '2020', value: 11 },
-      { label: '2022', value: 12 },
-    ],
+    points: certYears.map((year) => ({ label: String(year), value: certifications.filter((c) => yearOf(c) <= year).length })),
   },
 ];
 
@@ -146,25 +212,33 @@ export interface Project {
   approach: string;
   result: string;
   stack: string[];
-  before: Diagram;
-  after: Diagram;
+  /** The design before and after, shown as diagrams. */
+  before?: Diagram;
+  after?: Diagram;
+  /**
+   * A wide card with a screenshot. Put four files in /public/shots, for light and dark, at full size and 640 wide:
+   * name-light-1280.webp, name-light-640.webp, name-dark-1280.webp and name-dark-640.webp.
+   */
+  shot?: { name: string; width: number; height: number; alt: string };
   link: { label: string; href: string };
   demo?: { label: string; href: string };
-  screenshot?: { light: string; dark: string };
 }
 
 export const projects: Project[] = [
   {
     name: 'DevOps Arcade',
-    problem: 'DevOps and cloud concepts are easier to learn by doing, but most lab environments require expensive cloud resources or complex setup.',
-    approach: 'Built an interactive browser-based arcade with 6 mini games that teach CI/CD, Kubernetes, Terraform, Azure, Docker, and load balancing through gameplay.',
-    result: '6 games, 28 DevOps concepts covered, built with vanilla JavaScript and HTML5 Canvas, hosted on GitHub Pages with zero cloud costs.',
-    stack: ['JavaScript', 'Canvas', 'HTML5', 'CSS3', 'GitHub Pages'],
-    before: { label: 'Traditional', steps: ['Learner', 'Cloud provider', 'Lab costs', ['Setup time', 'Trial credits']], caption: 'Learning requires cloud accounts and time.' },
-    after: { label: 'DevOps Arcade', steps: ['Browser', 'GitHub Pages', ['CI/CD game', 'K8s game', 'Terraform game']], caption: 'Play and learn instantly, no setup.' },
+    problem: 'Show how software gets to production and stays there, without quizzes.',
+    approach: 'Built six small games in plain JavaScript and Canvas. Every enemy, block and power-up is something you meet on the job.',
+    result: '6 games with 28 DevOps concepts, for keyboard or phone. A script checks the concepts before every deploy, and there is no build step or server.',
+    stack: ['JavaScript', 'Canvas', 'GitHub Actions', 'GitHub Pages'],
+    shot: {
+      name: 'devops-arcade',
+      width: 1280,
+      height: 752,
+      alt: 'DevOps Arcade start page with six arcade cabinets: Pipeline Tetris, Container Invaders, Kubernetes Defender, Terraform Runner, Incident Commander and Prod Outage.',
+    },
     link: { label: 'View repo', href: 'https://github.com/Abhiknoldur/devopsArcade' },
-    demo: { label: 'Play now', href: 'https://abhiknoldur.github.io/devopsArcade/' },
-    screenshot: { light: 'arcade-light.png', dark: 'arcade-dark.png' },
+    demo: { label: 'Play it', href: 'https://abhiknoldur.github.io/devopsArcade/' },
   },
   {
     name: 'AgentQuest',
@@ -266,60 +340,6 @@ export const experience: Role[] = [
       'Set up security monitoring for 50+ microservices with the ELK stack and Wazuh, and added AWS WAF.',
     ],
   },
-];
-
-export interface Certification {
-  name: string;
-  issuer: string;
-  issued: string;
-  /** Set when the certification has passed its end date. */
-  expired?: string;
-  /** File in /public/certs. Without one, the issuer's name is shown. */
-  image?: string;
-  shape?: 'badge' | 'logo' | 'wide';
-  id?: string;
-  href?: string;
-}
-
-const amcat = (name: string, slug: string, id: number): Certification => ({
-  name,
-  issuer: 'Aspiring Minds (AMCAT)',
-  issued: 'Feb 2017',
-  image: 'amcat.jpg',
-  shape: 'wide',
-  id: `4221633-${id}`,
-  href: `https://www.myamcat.com/certificate/4221633/${slug}/${id}`,
-});
-
-export const certifications: Certification[] = [
-  {
-    name: 'HashiCorp Certified: Terraform Associate (002)',
-    issuer: 'HashiCorp',
-    issued: 'Jul 2022',
-    expired: 'Jul 2024',
-    image: 'terraform-associate.png',
-    shape: 'badge',
-    href: 'https://www.credly.com/badges/d3ba4a55-5867-4ed7-b0f5-2248100dfff5',
-  },
-  {
-    name: 'AWS Certified Cloud Practitioner',
-    issuer: 'Amazon Web Services',
-    issued: 'Oct 2019',
-    expired: 'Oct 2022',
-    image: 'aws-cloud-practitioner.png',
-    shape: 'badge',
-    href: 'https://www.credly.com/badges/d67be2e7-35c6-4648-9e5a-3dfb224019ac',
-  },
-  { name: 'Docker Essentials', issuer: 'Udemy', issued: 'Jun 2019', image: 'udemy.jpg', shape: 'logo', href: 'https://www.udemy.com/user/abhishek-baranwal-6/' },
-  { name: 'Reactive Architecture: Domain Driven Design', issuer: 'Lightbend', issued: 'Sep 2018', image: 'lightbend.jpg', shape: 'logo', id: 'LB0103ENv1' },
-  { name: 'Reactive Architecture: Introduction to Reactive Systems', issuer: 'Lightbend', issued: 'Sep 2018', image: 'lightbend.jpg', shape: 'logo', id: 'LB0101ENv1' },
-  { name: 'Oracle Databases 12c: SQL Fundamentals', issuer: 'NIIT', issued: 'Jun 2017', id: '15MMZZZZZ6383' },
-  { name: 'Programming in Java 8', issuer: 'NIIT', issued: 'Jun 2017', id: '15MMZZZZZ6328' },
-  amcat('Software Development Trainee', 'software-development-trainee', 166),
-  amcat('Software Engineer - IT Services', 'software-engineer---it-services', 259),
-  amcat('Data Processing Specialist', 'data-processing-specialist', 211),
-  amcat('Business Analyst', 'business-analyst', 94),
-  amcat('English Comprehension', 'in-english-comprehension', 283),
 ];
 
 const wp = 'https://abhishekbaranwal10.wordpress.com';

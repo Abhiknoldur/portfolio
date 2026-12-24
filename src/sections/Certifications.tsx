@@ -6,7 +6,7 @@ import { certifications, writing, type Certification } from '../data/portfolio';
 function Badge({ cert }: { cert: Certification }) {
   if (!cert.image) {
     return (
-      <span className="grid size-24 place-items-center rounded-xl bg-linear-to-br from-c to-b text-2xl font-bold text-[#05070d]" aria-hidden="true">
+      <span className="grid size-24 place-items-center rounded-xl bg-linear-to-br from-c to-b text-2xl font-bold text-(--on-a)" aria-hidden="true">
         {cert.issuer}
       </span>
     );
@@ -53,10 +53,10 @@ export function Certifications() {
           </RevealItem>
         ))}
       </Reveal>
-      <h3 className="mt-16 mb-4 text-2xl font-semibold">Articles and posts</h3>
+      <h3 data-sky className="mt-16 mb-4 text-2xl font-semibold">Articles and posts</h3>
       <ul>
         {writing.map((post) => (
-          <li key={post.href} className="border-t border-edge">
+          <li key={post.href} data-sky className="border-t border-edge">
             <a href={post.href} className="flex flex-col justify-between gap-x-6 py-3 hover:text-a sm:flex-row sm:items-baseline">
               {post.title}
               <span className="font-mono text-base text-dim">{post.date}</span>

@@ -17,7 +17,7 @@ export function Pipeline() {
                 type="button"
                 aria-pressed={i === active}
                 onClick={() => setActive(i)}
-                className={`min-h-12 rounded-xl border px-3 font-mono text-base transition-colors lg:px-4 ${i === active ? 'border-a bg-a text-[#05070d]' : 'border-edge bg-bg2 hover:border-a'}`}
+                className={`min-h-12 rounded-xl border px-3 font-mono text-base transition-colors lg:px-4 ${i === active ? 'border-a bg-a text-(--on-a)' : 'border-edge bg-bg2 hover:border-a'}`}
               >
                 {item.name}
               </button>
@@ -40,10 +40,10 @@ export function Pipeline() {
           </AnimatePresence>
         </div>
       </div>
-      <h3 className="mt-14 text-dim">How I work</h3>
+      <h3 data-sky className="mt-14 text-dim">How I work</h3>
       <ul className="mt-3 grid gap-x-8 gap-y-3 text-xl font-medium sm:grid-cols-2 lg:grid-cols-4">
         {principles.map((text) => (
-          <li key={text} className="border-t-2 border-(--b) pt-3">
+          <li key={text} data-sky className="border-t-2 border-(--b) pt-3">
             {text}
           </li>
         ))}

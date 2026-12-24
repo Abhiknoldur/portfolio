@@ -14,3 +14,22 @@ export function Icon({ name }: { name: IconName }) {
     </svg>
   );
 }
+
+const glyphs = {
+  sound: 'M4 9.5v5h3.500L12 18.500v-13L7.500 9.500ZM15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.300a8 8 0 0 1 0 11.400',
+  mute: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500ZM16 9.500l5 5M21 9.500l-5 5',
+  sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400',
+  moon: 'M20 14.500A8.300 8.300 0 0 1 9.500 4a8.300 8.300 0 1 0 10.500 10.500Z',
+  settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.800a2.200 2.200 0 1 0 0 4.400 2.200 2.200 0 0 0 0-4.400ZM9 14.800a2.200 2.200 0 1 0 0 4.400 2.200 2.200 0 0 0 0-4.400Z',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  close: 'M6.500 6.500l11 11M17.500 6.500l-11 11',
+};
+
+/** Line icons for buttons. */
+export function Glyph({ name }: { name: keyof typeof glyphs }) {
+  return (
+    <svg viewBox="0 0 24 24" className="size-6 shrink-0 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true">
+      <path d={glyphs[name]} />
+    </svg>
+  );
+}

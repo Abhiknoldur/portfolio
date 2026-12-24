@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Section } from '../components/Section';
 import { certifications, experience, kpis, links, profile, projects, skillGroups } from '../data/portfolio';
 import { useSeen } from '../hooks/useSeen';
-import { themes, useSettings } from '../hooks/useSettings';
+import { schemes, themes, useSettings } from '../hooks/useSettings';
 import { ask } from '../lib/agent';
 
 interface Line {
@@ -19,6 +19,7 @@ const commands: Record<string, () => Line[]> = {
     { text: 'help, about, whoami, experience, projects, skills, certs, contact, clear' },
     { text: 'kubectl get impact --all' },
     { text: 'terraform plan' },
+    { text: schemes.join(' | ') },
     { text: `theme ${themes.join(' | ')}` },
     { text: 'mode calm | full' },
     { text: 'Or ask a question in plain words.' },
@@ -46,7 +47,7 @@ const commands: Record<string, () => Line[]> = {
 };
 
 export function Terminal() {
-  const { setTheme, setMode, mode } = useSettings();
+  const { setTheme, setScheme, setMode, mode } = useSettings();
   const [lines, setLines] = useState<Line[]>([{ text: 'Type a command, or ask the page agent about my work.', tone: 'dim' }]);
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<string[]>([]);
@@ -62,6 +63,11 @@ export function Terminal() {
     if (theme) {
       setTheme(theme);
       return [{ text: `set_theme("${theme}")`, tone: 'tool' }, { text: `The theme is now ${theme}.` }];
+    }
+    const scheme = schemes.find((s) => new RegExp(`\\b${s}\\b`, 'i').test(command));
+    if (scheme) {
+      setScheme(scheme);
+      return [{ text: `set_appearance("${scheme}")`, tone: 'tool' }, { text: `The page is now in ${scheme} mode.` }];
     }
     const wanted = command.match(/^mode (calm|full)$/i)?.[1].toLowerCase();
     if (wanted === 'calm' || wanted === 'full') {
@@ -120,7 +126,7 @@ export function Terminal() {
 
   return (
     <Section id="terminal" title="Ask the page agent" intro="It searches this page in your browser and shows its steps. It isn't a language model, and nothing you type is sent anywhere.">
-      <div ref={ref} className="glass ring-anim overflow-hidden !bg-[#05070d]/90 font-mono text-base">
+      <div ref={ref} className="glass ring-anim overflow-hidden !bg-bg2/92 font-mono text-base">
         <div ref={log} role="log" aria-label="Terminal output" tabIndex={0} className="relative h-96 overflow-y-auto overscroll-contain p-4 sm:p-6">
           {lines.map((line, i) =>
             line.href ? (

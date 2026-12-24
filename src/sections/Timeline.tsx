@@ -41,11 +41,11 @@ export function Timeline() {
             <span data-dot aria-hidden="true" className="absolute top-1.5 -left-[2.1rem] size-4 rounded-full border-2 border-bg bg-a shadow-[0_0_16px_var(--a)] sm:-left-[2.85rem]" />
             <Reveal>
               <RevealItem>
-                <p className="font-mono text-base text-a">{role.when}</p>
-                <h3 className="mt-1 text-2xl font-semibold">{role.company}</h3>
-                <p className="text-dim">{role.title}</p>
+                <p data-sky className="font-mono text-base text-a">{role.when}</p>
+                <h3 data-sky className="mt-1 text-2xl font-semibold">{role.company}</h3>
+                <p data-sky className="text-dim">{role.title}</p>
               </RevealItem>
-              <ul className="mt-4 grid max-w-3xl list-disc gap-2 pl-5 marker:text-b">
+              <ul data-sky className="mt-4 grid max-w-3xl list-disc gap-2 pl-5 marker:text-b">
                 {role.bullets.map((text) => (
                   <li key={text}>
                     <RevealItem>{text}</RevealItem>
@@ -56,7 +56,7 @@ export function Timeline() {
           </li>
         ))}
       </ol>
-      <p className="mt-12 text-dim">
+      <p data-sky className="mt-12 text-dim">
         {profile.education}. Languages: {profile.languages}.
       </p>
     </Section>

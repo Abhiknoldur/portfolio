@@ -1,8 +1,10 @@
 import { domAnimation, LazyMotion, MotionConfig } from 'framer-motion';
-import { useEffect } from 'react';
-import { Boot } from './components/Boot';
+import { useEffect, useState } from 'react';
 import { CursorTrail } from './components/CursorTrail';
+import { Intro, introWanted } from './components/Intro';
+import { MusicBar } from './components/MusicBar';
 import { Nav } from './components/Nav';
+import { Sky } from './components/Sky';
 import { profile } from './data/portfolio';
 import { useSettings } from './hooks/useSettings';
 import { Certifications } from './sections/Certifications';
@@ -35,31 +37,41 @@ function useSmoothScroll(on: boolean) {
 
 export function App() {
   const { mode } = useSettings();
-  useSmoothScroll(mode === 'full');
+  const [intro, setIntro] = useState(() => introWanted(mode === 'calm'));
+  useSmoothScroll(mode === 'full' && !intro);
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion={mode === 'calm' ? 'always' : 'never'}>
-        <a href="#impact" className="btn btn-main fixed -top-20 left-4 z-50 focus:top-4">
-          Skip to content
-        </a>
-        <Boot />
+        <Sky />
         <CursorTrail />
-        <Nav />
-        <main>
-          <Hero />
-          <Impact />
-          <Pipeline />
-          <Projects />
-          <Constellation />
-          <Terminal />
-          <Timeline />
-          <Certifications />
-          <Github />
-          <Contact />
-        </main>
-        <footer className="shell border-t border-edge py-8 text-base text-dim">
-          © {new Date().getFullYear()} {profile.name}
-        </footer>
+        <Intro open={intro} onEnter={() => setIntro(false)} />
+        <MusicBar />
+        <div className="page" inert={intro}>
+          <a href="#impact" className="btn btn-main fixed -top-20 left-4 z-50 focus:top-4">
+            Skip to content
+          </a>
+          <Nav />
+          <main>
+            <Hero />
+            <Impact />
+            <Pipeline />
+            <Projects />
+            <Constellation />
+            <Terminal />
+            <Timeline />
+            <Certifications />
+            <Github />
+            <Contact />
+          </main>
+          <footer className="relative pt-24 pb-6">
+            <div className="horizon" aria-hidden="true" />
+            <p className="relative text-center">
+              <span className="chip !bg-bg2/85">
+                © {new Date().getFullYear()} {profile.name}
+              </span>
+            </p>
+          </footer>
+        </div>
       </MotionConfig>
     </LazyMotion>
   );

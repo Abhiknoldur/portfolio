@@ -12,13 +12,13 @@
     <meta property="og:url" content="%VITE_SITE_URL%" />
     <meta property="og:image" content="%VITE_SITE_URL%og.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#05070D" />
+    <meta name="theme-color" content="#c3d1ff" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       // Set the theme before the first paint.
       (function (d) {
-        try { d.theme = localStorage.getItem('theme') || 'nebula'; d.mode = localStorage.getItem('mode') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'calm' : 'full'); }
-        catch (e) { d.theme = 'nebula'; d.mode = 'full'; }
+        try { d.theme = localStorage.getItem('theme') || 'nebula'; d.scheme = localStorage.getItem('scheme') || 'light'; d.mode = localStorage.getItem('mode') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'calm' : 'full'); }
+        catch (e) { d.theme = 'nebula'; d.scheme = 'light'; d.mode = 'full'; }
       })(document.documentElement.dataset);
     </script>
   </head>
