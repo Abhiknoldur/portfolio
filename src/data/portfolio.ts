@@ -7,19 +7,19 @@ export type IconName = 'github' | 'linkedin' | 'mail' | 'blog';
 
 export const profile = {
   name: 'Abhishek Baranwal',
-  role: 'Senior Cloud Infrastructure Engineer',
-  title: 'Sr. Cloud Infrastructure Engineer at McKinsey & Company',
-  tagline: 'Skilled DevOps/SRE/Infrastructure/Platform and AIOps Engineer with 8+ years of hands-on experience supporting, automating, and optimizing mission-critical deployments.',
+  role: 'DevOps / SRE / Platform / Cloud Engineer',
+  title: 'Senior Cloud Infrastructure Engineer at McKinsey & Company',
+  tagline: 'I keep data platforms on Azure and AWS reliable, and put AI agents into production.',
   summary:
-    'Skilled DevOps/SRE/Infrastructure/Platform and AIOps Engineer with 8+ years of hands-on experience supporting, automating, and optimizing mission-critical deployments in On-premise, AWS and Azure, leveraging configuration management, CI/CD, IaaC, containerization, orchestration and DevOps processes.',
+    'Senior Cloud Infrastructure Engineer with 8+ years in DevOps and SRE. I lead a platform team of 7 and work across Azure, AWS, Kubernetes, infrastructure as code and agentic AI.',
   /** The small chip in the hero. Set to null to hide it. */
-  status: null as string | null,
+  status: 'Open to opportunities' as string | null,
   location: 'India',
   email: 'abhishek.baranwal06@gmail.com',
   github: 'Abhiknoldur',
   resume: 'resume.pdf',
   education: 'B.Tech, Computer Science and Engineering, Galgotias University, 2014 to 2018',
-  languages: 'English',
+  languages: 'English, and elementary Japanese',
 };
 
 export const links: { label: string; href: string; icon: IconName }[] = [
@@ -140,7 +140,7 @@ export const kpis: Kpi[] = [
     label: 'Years in DevOps and SRE',
     detail: 'Hands-on since July 2018',
     chart: 'area',
-    points: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027].map((y) => ({ label: String(y), value: y - 2018 })),
+    points: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].map((y) => ({ label: String(y), value: y - 2018 })),
   },
   {
     value: 7,
@@ -160,7 +160,6 @@ export const kpis: Kpi[] = [
       { label: '2021', value: 2 },
       { label: '2022', value: 3 },
       { label: '2026', value: 3 },
-      { label: '2027', value: 3 },
     ],
   },
   {
@@ -285,13 +284,13 @@ export const projects: Project[] = [
 ];
 
 export const skillGroups: { name: string; skills: string[] }[] = [
-  { name: 'Cloud', skills: ['AWS', 'Azure', 'Alibaba Cloud'] },
-  { name: 'DevOps Tools', skills: ['Docker', 'Kubernetes', 'Helm', 'Terraform', 'Ansible', 'Jenkins', 'Argo CD', 'Karpenter'] },
-  { name: 'CI/CD', skills: ['Jenkins', 'GitHub Actions', 'Azure DevOps', 'GitLab'] },
-  { name: 'Observability', skills: ['Dynatrace', 'Prometheus', 'Grafana', 'ELK', 'New Relic', 'Datadog', 'Wazuh'] },
-  { name: 'Security', skills: ['Wiz', 'Wazuh', 'AWS WAF', 'Akamai', 'CloudFlare'] },
+  { name: 'Cloud', skills: ['Azure', 'AWS', 'Alibaba Cloud'] },
+  { name: 'Containers', skills: ['Kubernetes', 'Docker', 'Helm', 'Istio'] },
+  { name: 'IaC', skills: ['Terraform', 'Ansible', 'CloudFormation'] },
   { name: 'AI agents', skills: ['MCP', 'RAG', 'LangChain'] },
-  { name: 'Languages', skills: ['Bash', 'Python', 'Java', 'NodeJS', 'Go'] },
+  { name: 'CI/CD', skills: ['Azure DevOps', 'Jenkins', 'GitHub Actions', 'Argo CD'] },
+  { name: 'Observability', skills: ['Dynatrace', 'Prometheus', 'Grafana', 'ELK', 'New Relic', 'Datadog'] },
+  { name: 'Security', skills: ['Wiz', 'Wazuh', 'AWS WAF', 'Akamai'] },
 ];
 
 /** Extra lines in the constellation: tools used together. */
@@ -311,47 +310,34 @@ export interface Role {
 
 export const experience: Role[] = [
   {
-    company: 'McKinsey & Company',
-    title: 'Sr. Cloud Infrastructure Engineer',
+    company: 'McKinsey & Company (Periscope)',
+    title: 'Senior Cloud Infrastructure Engineer',
     when: 'Feb 2022 to now',
     bullets: [
-      'Managing team of 7 platform and cross devops team collaboration.',
-      'Agentic application i.e. MCP RAG, Langchain templatisation and deployment via helm and kubernetes.',
-      'Build and Release for production over daily/weekly cycles.',
-      'System Reliability: Monitor, measure, and analyze the performance and availability of ETL processes and related services.',
-      'Incident Management: Lead incident response efforts by detecting, diagnosing, and resolving issues quickly.',
-      'Automation: Develop and maintain automated tools for managing infrastructure, deployments, and monitoring tasks.',
-      'Capacity Planning: Assess capacity needs and plan for scalability to handle increased data loads.',
-      'Performance Optimization: Continuously analyze system performance and identify bottlenecks.',
-      'Security Compliance: Implement security best practices and ensure compliance with regulations.',
-      'On-Call Support: Participate in 24/7 on-call rotation for production systems.',
+      'Lead a platform team of 7 and coordinate work across DevOps teams.',
+      'Run a retail analytics data platform on Azure with AKS, Terraform, Ansible and Argo CD, with daily and weekly production releases.',
+      'Deploy agentic applications (MCP, RAG and LangChain) with Helm on Kubernetes.',
+      'Lead incident response, run post-incident reviews and share a 24/7 on-call rotation.',
+      'Automated patching and user onboarding for pricing and promotion products on AWS and Azure, as Site Reliability Engineer until July 2024.',
     ],
   },
   {
-    company: 'One97 pvt. ltd.',
+    company: 'One97 (Paytm)',
     title: 'SRE DevOps Consultant',
     when: 'Feb 2021 to Jan 2022',
     bullets: [
-      'Build and Release for production over monthly cycles with 50 microservices.',
-      'Managing Alibaba Cloud and Build Deployment on production servers using Kubernetes cluster.',
-      'Providing day-to-day operational support related to Linux server and application support.',
-      'Monitoring and managing daily alerts related to services e.g. load, spaces, memories, applications.',
-      'Managing all tickets related to infrastructure and application deployment.',
-      'Managing application traffic via load balancers to avoid downtime.',
+      'Released and supported 50 payment microservices on Alibaba Cloud with Kubernetes and Jenkins, in monthly cycles.',
+      'Kept services reachable during patches with load balancing, and watched them with Prometheus, Grafana and New Relic.',
     ],
   },
   {
     company: 'Knoldus Inc.',
-    title: 'Software Consultant',
+    title: 'Software Consultant, in DevOps and SRE roles',
     when: 'Jul 2018 to Jan 2021',
     bullets: [
-      'Designed Full HA architecture on Kubernetes and AWS for 100+ microservices.',
-      'Managing AWS Cloud and Build Deployment on production servers.',
-      'Set up and configured ELK stack for SIEM solution with HIDS and NIDS support.',
-      'Implemented Kubernetes clusters with AWS auto-scaling and managed nodes and pods.',
-      'Involved in application migration from private cloud to AWS.',
-      'Set up security monitoring for 50+ microservices with ELK stack and Wazuh, and AWS WAF.',
-      'Responsible for CI/CD process implementation with Shell scripts and automation.',
+      'Designed highly available platforms for two products with 100 microservices each, on Kubernetes in AWS and DC/OS on-premises.',
+      'Helped move applications from private cloud to AWS.',
+      'Set up security monitoring for 50+ microservices with the ELK stack and Wazuh, and added AWS WAF.',
     ],
   },
 ];
@@ -360,7 +346,6 @@ const wp = 'https://abhishekbaranwal10.wordpress.com';
 
 export const writing: { title: string; date: string; href: string }[] = [
   { title: 'AI in operations is not about replacing engineers', date: 'Aug 2026', href: 'https://www.linkedin.com/posts/abhishekbaranwal_ai-sre-devops-activity-7490677541700005888-2lgM' },
-  { title: 'DevOps in 2027: AI agents meet infrastructure', date: 'Jan 2027', href: 'https://www.linkedin.com/posts/abhishekbaranwal_ai-agents-devops-2027' },
   { title: 'Training: MLOps Engineering on AWS', date: 'Sep 2024', href: 'https://www.linkedin.com/posts/abhishekbaranwal_aws-aws-mlops-activity-7245092691116486656-kOvE' },
   { title: 'ChatOps: Make your life easy', date: 'Dec 2019', href: 'https://abhishekbaranwal11.wordpress.com/2019/12/26/chatops-make-your-life-easy/' },
   { title: 'Looking for security? Then know about DevSecOps', date: 'Aug 2019', href: `${wp}/2019/08/10/looking-for-security-then-know-about-devsecops/` },
